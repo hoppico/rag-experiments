@@ -13,7 +13,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.title("Azure AI Search RAG")
-st.caption("Hybrid retrieval, citations and optional groundedness validation over synthetic technical documents.")
+st.caption("Hybrid retrieval, citations and optional groundedness validation over synthetic technical documents. LLM: openai/gpt-oss-120b, served by Groq via API.")
 
 with st.sidebar:
     st.subheader("Controls")
