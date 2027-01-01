@@ -1,32 +1,16 @@
-# Azure AI Search RAG - Self-Managed Hybrid Retrieval Study
-
-Synthetic industrial documentation only; no confidential or company data.
+# Azure AI Search Hybrid RAG
 
 ## Objective
-
-Measure whether explicit, self-managed hybrid retrieval (keyword + vector) with inspectable chunking and ranking can place the exact-answer chunk first on a labelled question set, and what operational control that buys compared with a managed knowledge base.
+Evaluate hybrid keyword+vector retrieval for industrial documentation containing exact error codes, thresholds and procedures.
 
 ## Architecture
-
-Azure Blob Storage (synthetic corpus) -> Azure AI Search indexer -> text-embedding-3-small embeddings (Microsoft Foundry) -> hybrid keyword+vector retrieval -> Groq openai/gpt-oss-120b generation with citations. Notebook: azure_rag.ipynb.
+Azure Blob Storage -> Azure AI Search indexer -> text-embedding-3-small (1536 dimensions) -> hybrid retrieval -> grounded generation with citations and refusal on weak evidence.
 
 ## Results
-
-- Recall@1 5/5 on five labelled questions.
-- Generation correctly answered the E-217 do-not-restart procedure and the wall-thickness 0.5 mm / Fast preview distinction, both grounded in the retrieved chunk rather than parametric memory.
+Document Recall@1 5/5 on labelled questions. E-217 and wall-thickness answers were exact and cited.
 
 ## Justification
+Keyword search protects identifiers such as E-217; vector search handles paraphrase. Managed indexer reduces ingestion code. Generation is separated from retrieval so each layer can be evaluated and replaced independently. Azure chat quota was unavailable on the free tier, so generation used an external model API; production design swaps in an Azure Foundry chat deployment without changing retrieval.
 
-- Hybrid retrieval is justified for this corpus because exact identifiers (error codes, format names, numeric limits) reward keyword matching, while paraphrased questions reward vector similarity; either alone is brittle.
-- Owning the index schema and chunking makes every failure attributable: a miss can be traced to chunk boundaries, fields, or ranking instead of an opaque service.
-- Retrieval is scored before generation (Recall@1), so generation quality cannot mask retrieval defects.
-
-## Trade-offs and limitations
-
-- Azure chat quota was zero on the free tier, so generation used Groq; a production design would swap in an Azure Foundry chat deployment behind the same retrieval layer.
-- Self-management costs effort: indexer runs, schema changes, quota checks, and credential handling are the operator's responsibility.
-- Five labelled questions demonstrate the mechanism, not production readiness; a larger labelled set with MRR/NDCG and faithfulness scoring is the next step.
-
-## Configuration
-
-Copy .env.example to .env locally and fill in endpoints and keys. Secrets stay in the local .env, are never committed, and are not printed in notebooks.
+## Document versioning
+GitHub `synthetic-rag-documents-expanded/` is source of truth. `sync_docs_to_blob.py` uploads Markdown to Blob with git commit + SHA256 metadata, then explicitly runs Search indexer. This replaces manual portal uploads and makes every indexed version reproducible.
