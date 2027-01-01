@@ -1,16 +1,18 @@
-# Azure AI Search Hybrid RAG
+# Azure AI Search RAG
 
-## Objective
-Evaluate hybrid keyword+vector retrieval for industrial documentation containing exact error codes, thresholds and procedures.
+Hybrid retrieval over synthetic technical documents with citations, deterministic citation validation and optional LLM groundedness judging.
+
+![Azure Streamlit app](docs/images/azure-streamlit.png)
 
 ## Architecture
-Azure Blob Storage -> Azure AI Search indexer -> text-embedding-3-small (1536 dimensions) -> hybrid retrieval -> grounded generation with citations and refusal on weak evidence.
+Git-versioned Markdown documents are synchronised to Azure Blob Storage with commit and SHA-256 metadata, indexed by Azure AI Search (`rag-v2`, native deletion tracking), retrieved with scores, and answered only from retrieved context. Candidate answers are withheld until citation and groundedness checks pass.
 
-## Results
-Document Recall@1 5/5 on labelled questions. E-217 and wall-thickness answers were exact and cited.
+## Run the Streamlit app
+```powershell
+pip install -r requirements.txt
+streamlit run app.py
+```
+Configuration is read from a local `.env`; secrets are never committed.
 
-## Justification
-Keyword search protects identifiers such as E-217; vector search handles paraphrase. Managed indexer reduces ingestion code. Generation is separated from retrieval so each layer can be evaluated and replaced independently. Azure chat quota was unavailable on the free tier, so generation used an external model API; production design swaps in an Azure Foundry chat deployment without changing retrieval.
-
-## Document versioning
-GitHub `synthetic-rag-documents-expanded/` is source of truth. `sync_docs_to_blob.py` uploads Markdown to Blob with git commit + SHA256 metadata, then explicitly runs Search indexer. This replaces manual portal uploads and makes every indexed version reproducible.
+## Evaluation
+Expanded-document text evaluation: Recall@1 15/15, Recall@5 15/15, MRR 1.0. Generation uses Groq because Azure chat quota was unavailable on the free account; production would use an Azure Foundry chat deployment.
