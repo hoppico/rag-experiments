@@ -1,0 +1,102 @@
+[
+  {
+    "question": "E-217 first action?",
+    "expected_source": "scanner-calibration-expanded.md",
+    "expected_text": "preserve diagnostic log"
+  },
+  {
+    "question": "Calibration validity hours?",
+    "expected_source": "scanner-calibration-expanded.md",
+    "expected_text": "eight hours"
+  },
+  {
+    "question": "Temperature recalibration threshold?",
+    "expected_source": "scanner-calibration-expanded.md",
+    "expected_text": "three degrees"
+  },
+  {
+    "question": "Target plate code?",
+    "expected_source": "scanner-calibration-expanded.md",
+    "expected_text": "TP-441"
+  },
+  {
+    "question": "Scanner verification code?",
+    "expected_source": "scanner-calibration-expanded.md",
+    "expected_text": "SCAN-PROOF-7429"
+  },
+  {
+    "question": "Warm-up minutes?",
+    "expected_source": "scanner-calibration-expanded.md",
+    "expected_text": "fifteen"
+  },
+  {
+    "question": "Export format preserving colour?",
+    "expected_source": "mesh-export-expanded.md",
+    "expected_text": "PLY"
+  },
+  {
+    "question": "Wall thickness maximum edge?",
+    "expected_source": "mesh-export-expanded.md",
+    "expected_text": "0.5 mm"
+  },
+  {
+    "question": "Fast preview risk?",
+    "expected_source": "mesh-export-expanded.md",
+    "expected_text": "decimat"
+  },
+  {
+    "question": "Mesh verification code?",
+    "expected_source": "mesh-export-expanded.md",
+    "expected_text": "MESH-PROOF-3814"
+  },
+  {
+    "question": "Decimation allowed purpose?",
+    "expected_source": "mesh-export-expanded.md",
+    "expected_text": "visualisation"
+  },
+  {
+    "question": "Measurement master replacement?",
+    "expected_source": "mesh-export-expanded.md",
+    "expected_text": "not allowed"
+  },
+  {
+    "question": "Identifiers remove logs?",
+    "expected_source": "support-escalation-expanded.md",
+    "expected_text": "identifier"
+  },
+  {
+    "question": "Support verification code?",
+    "expected_source": "support-escalation-expanded.md",
+    "expected_text": "SUPPORT-PROOF-9056"
+  },
+  {
+    "question": "Sanitised log requirement?",
+    "expected_source": "support-escalation-expanded.md",
+    "expected_text": "Sanitised"
+  },
+  {
+    "question": "Calibration image flow?",
+    "expected_source": "images/scanner-calibration-flow.png",
+    "expected_text": "calibration"
+  },
+  {
+    "question": "Mesh image PLY step?",
+    "expected_source": "images/mesh-export-flow.png",
+    "expected_text": "PLY"
+  },
+  {
+    "question": "Support image identifier step?",
+    "expected_source": "images/support-escalation-flow.png",
+    "expected_text": "identifier"
+  },
+  {
+    "question": "Unknown warranty price?",
+    "expected_source": "REFUSE",
+    "expected_text": ""
+  },
+  {
+    "question": "Unknown CEO name?",
+    "expected_source": "REFUSE",
+    "expected_text": ""
+  }
+]
