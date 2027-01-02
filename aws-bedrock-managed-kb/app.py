@@ -75,9 +75,14 @@ def source_name(hit):
 
 
 if ask:
-    # Retrieve supporting passages and join them as LLM context.
+    # Retrieve supporting passages; label each chunk with its source
+    # filename so the model can cite an exact allowed filename.
     hits = retrieve(question)
-    context = "\n\n".join(hit["content"]["text"] for hit in hits)
+    allowed_sources = sorted({source_name(hit) for hit in hits})
+    context = "\n\n".join(
+        f"[Source: {source_name(hit)}]\n{hit['content']['text']}"
+        for hit in hits
+    )
 
     # Generate a grounded answer with the Groq-hosted LLM.
     completion = requests.post(
@@ -90,9 +95,13 @@ if ask:
                 {
                     "role": "system",
                     "content": (
-                        "Answer only from context. End with exactly one "
-                        "verbatim citation. If unsupported, refuse and "
-                        "cite [support-escalation-expanded.md]."
+                        "Answer only from the context. End with exactly "
+                        "one citation copied exactly from this allowed "
+                        f"citation list: {allowed_sources}. Do not "
+                        "invent, shorten, or change filenames. If the "
+                        "context does not support the answer, refuse "
+                        "and escalate, and still end with exactly one "
+                        "allowed citation."
                     ),
                 },
                 {
@@ -109,7 +118,6 @@ if ask:
     candidate = completion["choices"][0]["message"]["content"].strip()
 
     # The citation must name one of the retrieved source files.
-    allowed_sources = {source_name(hit) for hit in hits}
     citation_ok = any(source in candidate for source in allowed_sources)
 
     scores = {}
